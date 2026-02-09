@@ -1,0 +1,27 @@
+# --- DATA & RESULTS ---
+data/
+results/
+logs/
+*.csv
+*.png
+*.log
+
+# --- PYTHON INFRASTRUCTURE ---
+__pycache__/
+myenv/
+*.pyc
+*.pyo
+*.pyd
+
+# --- IDE & SYSTEM ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- EXCEPTIONS ---
+# Targeted exceptions for README visualization
+!results/
+!results/pca_plot.png
+!results/volcano_plot.png
+!results/feature_importance.png
