@@ -10,6 +10,7 @@ from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, f1_score
 
 #Subprograms
 
@@ -51,7 +52,7 @@ def run_analysis_pipeline(counts_path, meta_path):
 
 
     # ML: Random Forest Classifier
-    x_train, _, y_train, _ = train_test_split(
+    x_train, x_test, y_train, y_test = train_test_split(
         log2_cpm,
         meta['Condition'],
         test_size=0.3,
@@ -60,6 +61,18 @@ def run_analysis_pipeline(counts_path, meta_path):
     )
     rf = RandomForestClassifier(n_estimators=100, random_state=42)
     rf.fit(x_train, y_train)
+
+    # Generate predictions on the test set
+    y_pred = rf.predict(x_test)
+
+    accuracy = accuracy_score(y_test, y_pred)
+    f1 = f1_score(y_test, y_pred, average = 'weighted')
+
+    #print metrics
+    print("\n--- RANDOM FOREST PERFORMANCE METRICS ---")
+    print(f"Classification Accuracy: {accuracy:.4f}")
+    print(f"F1 Score: {f1:.4f}")
+    print("-----------------------------------------\n")
 
     # Feature Importance Extraction
     importances = pd.Series(rf.feature_importances_, index=log2_cpm.columns).sort_values(ascending=False)
